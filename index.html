@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ofertă - medlinesystem.ro</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.6; color: #1a1a1a; max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+    .header { text-align: center; margin-bottom: 40px; padding-bottom: 20px; border-bottom: 2px solid #ff6b35; }
+    .logo { font-size: 28px; font-weight: 700; color: #0a0a0a; margin-bottom: 8px; }
+    .logo span { color: #ff6b35; }
+    .subtitle { color: #666; font-size: 14px; }
+    h1 { font-size: 24px; margin-bottom: 10px; }
+    h2 { font-size: 18px; margin: 30px 0 15px; color: #0a0a0a; }
+    .client-info { background: #f5f5f5; padding: 20px; border-radius: 8px; margin-bottom: 30px; }
+    .client-info p { margin: 5px 0; }
+    .label { font-weight: 600; color: #555; }
+    .package { background: #fff; border: 2px solid #ff6b35; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+    .package-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+    .package-name { font-size: 20px; font-weight: 700; }
+    .package-price { font-size: 24px; font-weight: 700; color: #ff6b35; }
+    .package-price span { font-size: 14px; color: #666; font-weight: 400; }
+    .features { list-style: none; }
+    .features li { padding: 8px 0; padding-left: 24px; position: relative; }
+    .features li::before { content: "✓"; position: absolute; left: 0; color: #ff6b35; font-weight: bold; }
+    .addons { background: #f9f9f9; border-radius: 12px; padding: 24px; }
+    .addon { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #eee; }
+    .addon:last-child { border-bottom: none; }
+    .addon-name { font-weight: 500; }
+    .addon-price { font-weight: 600; color: #ff6b35; }
+    .total { background: #0a0a0a; color: white; padding: 24px; border-radius: 12px; margin-top: 30px; }
+    .total-row { display: flex; justify-content: space-between; margin-bottom: 10px; }
+    .total-row.grand { font-size: 22px; font-weight: 700; border-top: 1px solid #333; padding-top: 10px; margin-top: 10px; }
+    .notes { margin-top: 30px; padding: 20px; background: #fff8f0; border-radius: 8px; border-left: 4px solid #ff6b35; }
+    .notes h3 { margin-bottom: 10px; font-size: 16px; }
+    .notes ul { padding-left: 20px; }
+    .notes li { margin: 5px 0; font-size: 14px; }
+    .cta { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #eee; }
+    .cta p { margin-bottom: 15px; color: #666; }
+    .contact-btn { display: inline-block; background: #ff6b35; color: white; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+    .footer { text-align: center; margin-top: 40px; color: #888; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">Lazar<span> Studios</span></div>
+    <div class="subtitle">Web Development & Digital Solutions</div>
+  </div>
+
+  <h1>Ofertă de Preț</h1>
+  <p style="margin-bottom: 30px;">Stimate Domnule Tomoiaga, vă mulțumim pentru interesul acordat. Mai jos găsiți oferta detaliată pentru redesign-ul site-ului <strong>medlinesystem.ro</strong>.</p>
+
+  <div class="client-info">
+    <p><span class="label">Către:</span> Marian Tomoiaga</p>
+    <p><span class="label">Website:</span> medlinesystem.ro</p>
+    <p><span class="label">Data:</span> 12 Martie 2026</p>
+  </div>
+
+  <h2>Pachetul Basic</h2>
+  <div class="package">
+    <div class="package-header">
+      <div class="package-name">Landing Page + Funcționalități Esențiale</div>
+      <div class="package-price">400 <span>EUR</span></div>
+    </div>
+    <ul class="features">
+      <li>Landing page modern pe o singură pagină</li>
+      <li>Design responsive (funcționează perfect pe mobil)</li>
+      <li>Integrare plăți Stripe (one-time)</li>
+      <li>Politici GDPR + Termeni și Condiții</li>
+      <li>SEO on-page (meta tags, structură, speed optimizat)</li>
+      <li>Formular de contact funcțional</li>
+    </ul>
+  </div>
+
+  <h2>Module Suplimentare</h2>
+  <div class="addons">
+    <div class="addon">
+      <span class="addon-name">📊 Google Analytics 4 - Tracking complet</span>
+      <span class="addon-price">+100 EUR</span>
+    </div>
+    <div class="addon">
+      <span class="addon-name">🤖 Chat Live cu AI (RAG-powered)</span>
+      <span class="addon-price">+200 EUR</span>
+    </div>
+    <div class="addon">
+      <span class="addon-name">💬 Chat Live Simplu</span>
+      <span class="addon-price">+100 EUR</span>
+    </div>
+    <div class="addon">
+      <span class="addon-name">📄 Automatizare Facturare</span>
+      <span class="addon-price">+100 EUR</span>
+    </div>
+    <div class="addon">
+      <span class="addon-name">🔄 Sistem Abonamente Stripe</span>
+      <span class="addon-price">+300 EUR</span>
+    </div>
+  </div>
+
+  <div class="total">
+    <div class="total-row">
+      <span>Pachet Basic</span>
+      <span>400 EUR</span>
+    </div>
+    <div class="total-row">
+      <span>Module selectate</span>
+      <span id="addons-total">0 EUR</span>
+    </div>
+    <div class="total-row grand">
+      <span>TOTAL</span>
+      <span id="grand-total">400 EUR</span>
+    </div>
+  </div>
+
+  <div class="notes">
+    <h3>📝 Notă importante</h3>
+    <ul>
+      <li>Prețurile sunt fără TVA (se adaugă TVA 19% dacă este cazul)</li>
+      <li>Termen de livrare: 14 zile lucrătoare de la furnizarea conținutului</li>
+      <li>Plata se face în 2 rate: 50% avans, 50% la finalizare</li>
+      <li>Hosting și domeniu nu sunt incluse în preț</li>
+      <li>Include 30 zile suport tehnic gratuit după lansare</li>
+    </ul>
+  </div>
+
+  <div class="cta">
+    <p>Aveți întrebări sau doriți să discuăm despre proiect?</p>
+    <a href="mailto:contact@lazart.ro" class="contact-btn">Contactează-ne</a>
+  </div>
+
+  <div class="footer">
+    <p>Lazart Studios S.R.L. | CUI: 48281539 | contact@lazart.ro</p>
+  </div>
+
+  <script>
+    const addonsTotal = 100 + 200 + 100 + 100 + 300;
+    document.getElementById('addons-total').textContent = '+' + addonsTotal + ' EUR';
+    document.getElementById('grand-total').textContent = (400 + addonsTotal) + ' EUR';
+  </script>
+</body>
+</html>
