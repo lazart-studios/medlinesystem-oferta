@@ -63,6 +63,12 @@
         .cta-section { text-align: center; }
         .cta-button { background: var(--cyan); color: var(--bg-dark); border: 2px solid var(--cyan); padding: 18px 50px; font-size: 1rem; font-weight: 600; border-radius: 50px; cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 12px; text-decoration: none; letter-spacing: 1px; text-transform: uppercase; box-shadow: 0 0 20px rgba(12, 192, 223, 0.4); }
         .cta-button:hover { background: var(--cyan-light); transform: translateY(-2px); box-shadow: 0 0 30px rgba(12, 192, 223, 0.6); }
+        .summary-preview { background: var(--bg-elevated); padding: 25px; border-radius: 12px; margin-bottom: 25px; border: 1px solid var(--border); border-left: 3px solid var(--cyan); }
+        .summary-preview h4 { font-weight: 600; margin-bottom: 15px; color: var(--text-primary); font-size: 1rem; }
+        .summary-list { list-style: none; font-size: 0.9rem; color: var(--text-secondary); }
+        .summary-list li { padding: 6px 0; display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); }
+        .summary-list li:last-child { border-bottom: none; }
+        .summary-list li.selected-item { color: var(--text-primary); }
         .footer { text-align: center; padding: 50px 30px 30px; color: var(--text-muted); font-size: 0.9rem; }
         .footer .lazart-footer { font-family: 'Playfair Display', serif; color: var(--cyan); font-size: 1.2rem; margin-bottom: 10px; }
         .footer a { color: var(--cyan); text-decoration: none; }
@@ -181,6 +187,13 @@
             </div>
         </div>
 
+        <div class="summary-preview">
+            <h4>📋 Sumar Comandă</h4>
+            <ul class="summary-list" id="summaryList">
+                <li class="selected-item"><span>✓ Pachet Basic Landing Page</span><span>€400</span></li>
+            </ul>
+        </div>
+
         <div class="notes">
             <h4>📝 Notă Importantă</h4>
             <ul>
@@ -192,7 +205,7 @@
         </div>
 
         <div class="cta-section">
-            <a href="mailto:contact@lazart.ro?subject=Răspuns Ofertă medlinesystem.ro" class="cta-button">Solicită Oferta →</a>
+            <button onclick="sendWhatsAppOffer()" class="cta-button">Solicită Oferta pe WhatsApp →</button>
         </div>
 
         <footer class="footer">
@@ -226,11 +239,35 @@
 
         function updateTotal() {
             let total = basePrice;
+            let summaryHTML = '<li class="selected-item"><span>✓ Pachet Basic Landing Page</span><span>€400</span></li>';
+            
             selectedAddons.forEach(name => {
                 const item = document.querySelector(`.addon-item[data-name="${name}"]`);
-                total += parseInt(item.dataset.price);
+                const price = parseInt(item.dataset.price);
+                total += price;
+                summaryHTML += `<li class="selected-item"><span>✓ ${name}</span><span>€${price}</span></li>`;
             });
+            
             document.getElementById('total-amount').textContent = '€' + total;
+            document.getElementById('summaryList').innerHTML = summaryHTML;
+        }
+
+        function sendWhatsAppOffer() {
+            let total = basePrice;
+            let message = "*Solicitare Ofertă - MedLine System*%0A%0A";
+            message += "*Pachet de bază:* €400%0A";
+            
+            document.querySelectorAll('.addon-item.selected').forEach(item => {
+                const price = parseInt(item.dataset.price);
+                const name = item.dataset.name;
+                total += price;
+                message += `• ${name}: €${price}%0A`;
+            });
+            
+            message += `%0A*Total estimat: €${total}*%0A`;
+            message += "%0A(Site-ul va fi pe Webflow - abonamentul Webflow nu este inclus)";
+            
+            window.open(`https://wa.me/40750210121?text=${message}`, '_blank');
         }
     </script>
 </body>
